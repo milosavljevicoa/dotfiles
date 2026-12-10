@@ -1,0 +1,49 @@
+onboarding = false
+
+[keys]
+# Switch to tab 1-9 with Command+<n> (no prefix needed)
+switch_tab = "cmd+1..9"
+# Focus agent 1-9 with prefix then <n> (prefix is ctrl+b by default)
+focus_agent = "prefix+1..9"
+
+# Navigate workspaces vim-style: k = previous/up, j = next/down (arrows kept too)
+navigate_workspace_up = ["k", "up"]
+navigate_workspace_down = ["j", "down"]
+
+# Resize the focused pane with Command+<arrow>
+resize_pane_left = "cmd+left"
+resize_pane_right = "cmd+right"
+resize_pane_up = "cmd+up"
+resize_pane_down = "cmd+down"
+
+[ui]
+status_indicators = "symbols"
+
+[theme]
+name = "kanagawa"
+auto_switch = false
+
+# Pin every token to the same kanagawa palette used in starship.toml
+[theme.custom]
+accent        = "#7E9CD8"  # crystal_blue
+panel_bg      = "#1F1F28"  # sumi_ink1
+sidebar_bg    = "#16161D"  # sumi_ink0
+active_row_bg = "#2A2A37"  # sumi_ink2
+selection_bg  = "#223249"  # wave_blue1
+surface0      = "#363646"  # sumi_ink3
+surface1      = "#54546D"  # sumi_ink4
+surface_dim   = "#2A2A37"  # sumi_ink2
+overlay0      = "#727169"  # fuji_gray
+overlay1      = "#938AA9"  # spring_violet1
+text          = "#DCD7BA"  # fuji_white
+subtext0      = "#C8C093"  # old_white
+mauve         = "#957FB8"  # oni_violet
+green         = "#98BB6C"  # spring_green
+yellow        = "#E6C384"  # carp_yellow
+red           = "#FF5D62"  # peach_red
+blue          = "#7E9CD8"  # crystal_blue
+teal          = "#7AA89F"  # wave_aqua2
+peach         = "#FFA066"  # surimi_orange
+
+[ui.toast]
+delivery = "terminal"

@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# Interactively symlink skills from this dotfiles repo into
+# ~/.claude/skills (personal) or <project>/.claude/skills (project-level).
+
+set -euo pipefail
+
+DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILLS_SRC="$DOTFILES/.claude/skills"
+
+die()  { echo "error: $*" >&2; exit 1; }
+info() { echo "  $*"; }
+
+link_skill() {
+  local src=$1 target=$2
+  local f fname ftarget answer
+
+  mkdir -p "$target"
+
+  for f in "$src"/*; do
+    fname="$(basename "$f")"
+    ftarget="$target/$fname"
+
+    if [ -L "$ftarget" ] && [ "$(readlink "$ftarget")" = "$f" ]; then
+      info "ok     $fname"
+    elif [ -L "$ftarget" ] || [ -e "$ftarget" ]; then
+      echo
+      echo "  '$fname' already exists in $(basename "$target")."
+      read -rp "  Replace or skip? (r/s): " answer
+      case "$answer" in
+        r|R) rm -f "$ftarget"; ln -s "$f" "$ftarget"; info "linked $fname" ;;
+        *)   info "skip   $fname" ;;
+      esac
+    else
+      ln -s "$f" "$ftarget"
+      info "linked $fname"
+    fi
+  done
+}
+
+# ── pick skills ──────────────────────────────────────────────────────────────
+
+skills=()
+while IFS= read -r s; do skills+=("$s"); done < <(find "$SKILLS_SRC" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort)
+
+[ "${#skills[@]}" -gt 0 ] || die "no skills found in $SKILLS_SRC"
+
+echo
+echo "Available skills:"
+for i in "${!skills[@]}"; do
+  printf "  %d) %s\n" "$((i+1))" "${skills[$i]}"
+done
+echo
+
+read -rp "Pick skills (e.g. 1 3 4, or 'all'): " raw_choice
+
+selected=()
+if [ "$raw_choice" = "all" ]; then
+  selected=("${skills[@]}")
+else
+  read -ra tokens <<< "$raw_choice"
+  for token in "${tokens[@]}"; do
+    [[ "$token" =~ ^[0-9]+$ ]] && (( token >= 1 && token <= ${#skills[@]} )) \
+      || die "invalid choice: $token"
+    selected+=("${skills[$((token-1))]}")
+  done
+fi
+
+[ "${#selected[@]}" -gt 0 ] || die "no skills selected"
+
+# ── pick scope ───────────────────────────────────────────────────────────────
+
+echo
+echo "Install as:"
+echo "  1) Personal  (~/.claude/skills/)"
+echo "  2) Project   (<project>/.claude/skills/)"
+echo
+
+read -rp "Scope (1/2): " scope
+
+case "$scope" in
+  1)
+    for skill in "${selected[@]}"; do
+      link_skill "$SKILLS_SRC/$skill" "$HOME/.claude/skills/$skill"
+    done
+    ;;
+  2)
+    read -rp "Project directory: " project_dir
+    project_dir="${project_dir/#\~/$HOME}"
+    [ -d "$project_dir" ] || die "directory not found: $project_dir"
+    for skill in "${selected[@]}"; do
+      link_skill "$SKILLS_SRC/$skill" "$project_dir/.claude/skills/$skill"
+    done
+    ;;
+  *)
+    die "invalid scope: $scope"
+    ;;
+esac
+
+echo
+echo "Done."

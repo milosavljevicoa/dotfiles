@@ -1,0 +1,7 @@
+# Guard against accidental runtime state ever landing here.
+.DS_Store
+*.log
+*.sock
+*.sock.agent
+*.bak
+*.bak.*

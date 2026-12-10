@@ -1,0 +1,93 @@
+format = """
+$directory\
+$git_branch\
+$git_status\
+${custom.git_user}\
+${custom.git_email}\
+\n$character\
+"""
+
+# =============Visauls================
+
+palette = 'kanagawa'
+
+# NOTE: starship lowercases palette color names on lookup, so keys must be
+# lowercase/snake_case — camelCase keys (e.g. crystalBlue) silently fail to white.
+[palettes.kanagawa]
+# Foregrounds
+fuji_white     = '#DCD7BA'  # Default foreground
+old_white      = '#C8C093'  # Dark foreground (statuslines)
+fuji_gray      = '#727169'  # Comments
+# Backgrounds
+sumi_ink0      = '#16161D'  # Dark background (statuslines, floats)
+sumi_ink1      = '#1F1F28'  # Default background
+sumi_ink2      = '#2A2A37'  # Lighter background (colorcolumn, folds)
+sumi_ink3      = '#363646'  # Lighter background (cursorline)
+sumi_ink4      = '#54546D'  # Darker foreground, float borders
+wave_blue1     = '#223249'  # Popup / visual selection background
+wave_blue2     = '#2D4F67'  # Popup selection / search background
+# Git
+autumn_green   = '#76946A'  # Git Add
+autumn_red     = '#C34043'  # Git Delete
+autumn_yellow  = '#DCA561'  # Git Change
+# Diagnostics
+samurai_red    = '#E82424'  # Diagnostic Error
+ronin_yellow   = '#FF9E3B'  # Diagnostic Warning
+wave_aqua1     = '#6A9589'  # Diagnostic Info
+dragon_blue    = '#658594'  # Diagnostic Hint
+# Syntax
+spring_violet1 = '#938AA9'  # Light foreground
+oni_violet     = '#957FB8'  # Statements and Keywords
+crystal_blue   = '#7E9CD8'  # Functions and Titles
+spring_violet2 = '#9CABCA'  # Brackets and punctuation
+spring_blue    = '#7FB4CA'  # Specials and builtin functions
+wave_aqua2     = '#7AA89F'  # Types
+spring_green   = '#98BB6C'  # Strings
+boat_yellow2   = '#C0A36E'  # Operators, RegEx
+carp_yellow    = '#E6C384'  # Identifiers
+sakura_pink    = '#D27E99'  # Numbers
+wave_red       = '#E46876'  # Standout specials 1 (builtin variables)
+peach_red      = '#FF5D62'  # Standout specials 2 (exceptions, return)
+surimi_orange  = '#FFA066'  # Constants, imports, booleans
+katana_gray    = '#717C7C'  # Deprecated
+
+# =============Modules================
+
+[directory]
+# Functions and Titles
+style = "fg:crystal_blue bold"
+format = '[$path]($style)'
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+# Identifiers
+style = "fg:carp_yellow"
+disabled = false
+format = '( on [$branch]($style))'
+
+[git_status]
+disabled = false
+format = '( $ahead_behind)'
+ahead = "[↑${count}](fg:autumn_green)"
+behind = "[↓${count}](fg:autumn_red)"
+diverged = "[↑${ahead_count}](fg:autumn_green) [↓${behind_count}](fg:autumn_red)"
+
+[custom.git_user]
+command = "git config user.name"
+when = true
+# Numbers / standout
+style = "fg:sakura_pink"
+format = ' [$output]($style)'
+
+[custom.git_email]
+command = "git config user.email"
+when = true
+style = "fg:sakura_pink"
+format = ' | [$output]($style)'
+
+[character]
+format = """
+[╰─$symbol](fg:crystal_blue) """
+success_symbol = '[➜](fg:crystal_blue bold)'
+error_symbol   = '[➜](fg:peach_red bold)'

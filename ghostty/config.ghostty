@@ -1,0 +1,25 @@
+font-size = 16
+theme = Kanagawa Wave
+# theme = Kanagawa Dragon
+# theme = Kanagawa Lotus
+# theme = Kanagawabones
+keybind = clear
+
+# Shift+Enter inserts a newline (e.g. Claude Code) instead of submitting
+keybind = shift+enter=text:\n
+
+# Clipboard
+clipboard-read = allow
+clipboard-write = allow
+keybind = super+c=copy_to_clipboard
+keybind = super+v=paste_from_clipboard
+
+# Font size (Linux / Windows style)
+keybind = ctrl+equal=increase_font_size:1
+keybind = ctrl+plus=increase_font_size:1
+keybind = ctrl+minus=decrease_font_size:1
+
+# Font size (macOS style)
+keybind = super+equal=increase_font_size:1
+keybind = super+plus=increase_font_size:1
+keybind = super+minus=decrease_font_size:1
