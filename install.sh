@@ -25,10 +25,18 @@ FILES=(
   "starship.toml"
 )
 
+# Relative paths symlinked under $HOME instead of ~/.config. Claude Code reads
+# the status-line script from an absolute path in its own settings.json, so
+# linking the repo copy into ~/.claude is all that's needed.
+HOME_FILES=(
+  ".claude/statusline-command.sh"
+)
+
 link() {
   local rel="$1"
+  local base="$2"
   local repo="$DOTFILES/$rel"
-  local target="$CONFIG/$rel"
+  local target="$base/$rel"
 
   mkdir -p "$(dirname "$repo")" "$(dirname "$target")"
 
@@ -54,7 +62,7 @@ link() {
   fi
 
   if [ ! -e "$repo" ]; then
-    echo "skip     $rel  (missing in repo and in \$CONFIG)" >&2
+    echo "skip     $rel  (missing in repo and in $base)" >&2
     return
   fi
 
@@ -66,7 +74,10 @@ echo "dotfiles: $DOTFILES"
 echo "config:   $CONFIG"
 echo
 for f in "${FILES[@]}"; do
-  link "$f"
+  link "$f" "$CONFIG"
+done
+for f in "${HOME_FILES[@]}"; do
+  link "$f" "$HOME"
 done
 echo
 echo "Done. nvim is managed separately: github.com/milosavljevicoa/nvim"
